@@ -1,0 +1,29 @@
+# Eclipse Iceoryx RouDi shared memory pool configuration
+# Usage: iox-roudi -c config/roudi_config.toml
+# Note: If running inside Docker, start container with --shm-size=512m or larger.
+
+[general]
+version = 1
+
+[[segment]]
+# Small chunks for DDS discovery and lightweight control messages
+[[segment.mempool]]
+size = 128
+count = 10000
+
+[[segment.mempool]]
+size = 4096
+count = 2000
+
+[[segment.mempool]]
+size = 65536
+count = 512
+
+# Dedicated pool for mindvision_msgs/msg/RawBayerImage
+# Default max payload is 1920x1200 (2,304,000 bytes) + header (~64 bytes).
+# 2,621,440 bytes (2.5 MiB) safely covers RawBayerImage + Iceoryx chunk header.
+# Total reserved for image pool: 2.5 MiB * 64 = 160 MiB.
+[[segment.mempool]]
+size = 2621440
+count = 64
+

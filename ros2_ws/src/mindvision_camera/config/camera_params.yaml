@@ -1,0 +1,16 @@
+mindvision_camera_node:
+  ros__parameters:
+    topic_name: "mindvision/raw_image"
+    camera_index: 0
+    auto_exposure: false
+    exposure_us: 2000.0
+    analog_gain: 4
+    trigger_mode: 0               # 0: continuous, 1: soft trigger, 2: hardware trigger
+    grab_timeout_ms: 100
+    timeout_recovery_threshold: 30
+    error_recovery_threshold: 3
+    reconnect_initial_ms: 200
+    reconnect_max_ms: 2000
+    loan_fail_backoff_us: 1500
+    stats_log_interval_sec: 5.0
+

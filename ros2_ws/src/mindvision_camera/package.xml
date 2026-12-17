@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>mindvision_camera</name>
+  <version>0.1.0</version>
+  <description>Zero-copy MindVision Raw Bayer ROS 2 driver using CycloneDDS + Iceoryx Loaned Messages with self-healing.</description>
+  <maintainer email="vision@example.com">HLJU AimApp</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>builtin_interfaces</depend>
+  <depend>mindvision_msgs</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
+

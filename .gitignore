@@ -1,0 +1,17 @@
+# ROS 2 colcon artifacts
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Large MindVision Qt viewer AppDir (~92.7 MB); remove this line if you want to track it
+MVDCP.AppDir/
+
+# IDE / OS / temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
