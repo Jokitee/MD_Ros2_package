@@ -6,6 +6,7 @@ mindvision_camera_node:
     exposure_us: 2000.0
     analog_gain: 4
     trigger_mode: 0               # 0: continuous, 1: soft trigger, 2: hardware trigger
+    frame_speed: -1               # -1: keep camera default, 0: low/VM-stable, 1..N: higher speed
     grab_timeout_ms: 100
     timeout_recovery_threshold: 30
     error_recovery_threshold: 3

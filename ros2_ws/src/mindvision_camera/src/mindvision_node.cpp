@@ -87,6 +87,7 @@ void MindVisionNode::load_parameters()
   camera_config_.exposure_us = this->declare_parameter<double>("exposure_us", 2000.0);
   camera_config_.analog_gain = this->declare_parameter<int>("analog_gain", 4);
   camera_config_.trigger_mode = this->declare_parameter<int>("trigger_mode", 0);
+  camera_config_.frame_speed = this->declare_parameter<int>("frame_speed", -1);
   camera_config_.grab_timeout_ms =
     static_cast<uint32_t>(this->declare_parameter<int>("grab_timeout_ms", 100));
 

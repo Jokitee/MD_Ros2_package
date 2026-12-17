@@ -1,5 +1,8 @@
 #include "mindvision_camera/mindvision_device.hpp"
 
+#include <chrono>
+#include <thread>
+
 #include "CameraApi.h"
 #include "mindvision_camera/sdk_raii.hpp"
 
@@ -142,6 +145,14 @@ bool MindVisionDevice::apply_camera_settings(int32_t * out_sdk_status)
     return false;
   }
 
+  if (config_.frame_speed >= 0 && config_.frame_speed < capability.iFrameSpeedDesc) {
+    status = CameraSetFrameSpeed(h_camera_, config_.frame_speed);
+    if (status != CAMERA_STATUS_SUCCESS) {
+      store_status(out_sdk_status, status);
+      return false;
+    }
+  }
+
   store_status(out_sdk_status, CAMERA_STATUS_SUCCESS);
   return true;
 }
@@ -158,6 +169,8 @@ void MindVisionDevice::close() noexcept
 bool MindVisionDevice::reconnect(int32_t * out_sdk_status)
 {
   close();
+  // Allow SDK / libusb worker threads to settle before re-enumerating.
+  std::this_thread::sleep_for(std::chrono::milliseconds(100));
   return open(out_sdk_status);
 }
 

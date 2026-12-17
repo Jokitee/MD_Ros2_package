@@ -33,7 +33,7 @@ fi
 
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 export CYCLONEDDS_URI="file://${_MV_SCRIPT_DIR}/cyclonedds.xml"
-unset ROS_DISABLE_LOANED_MESSAGES
+export ROS_DISABLE_LOANED_MESSAGES=0
 
 if [[ -n "${MVSDK_ROOT:-}" ]]; then
   for _libdir in "${MVSDK_ROOT}/lib" "${MVSDK_ROOT}/lib/x64" "${MVSDK_ROOT}/lib/arm64"; do
@@ -47,6 +47,7 @@ fi
 echo "[mindvision_env] ROS_DISTRO=${ROS_DISTRO:-unknown}"
 echo "[mindvision_env] RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION}"
 echo "[mindvision_env] CYCLONEDDS_URI=${CYCLONEDDS_URI}"
+echo "[mindvision_env] ROS_DISABLE_LOANED_MESSAGES=${ROS_DISABLE_LOANED_MESSAGES}"
 
 if ! pgrep -x "iox-roudi" >/dev/null 2>&1; then
   echo "[mindvision_env] WARNING: iox-roudi is not running yet."

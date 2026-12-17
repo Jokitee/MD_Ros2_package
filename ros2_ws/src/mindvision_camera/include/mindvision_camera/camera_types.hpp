@@ -36,6 +36,7 @@ struct CameraConfig
   double exposure_us{2000.0};
   int analog_gain{4};
   int trigger_mode{0};  // 0: continuous, 1: soft trigger, 2: hardware trigger
+  int frame_speed{-1};  // -1: keep camera default, 0: low/VM-stable, 1..N: higher speed gears
   uint32_t grab_timeout_ms{100};
 };
 
