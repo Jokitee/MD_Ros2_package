@@ -13,7 +13,7 @@ MindVision_Ros/
 │   ├── roudi_config.toml               # Iceoryx MemPool 预分配（含 2.5MiB Raw Bayer 专用池）
 │   └── run_env.sh                      # 虚拟机环境检查与变量加载脚本
 └── ros2_ws/src/
-    ├── mindvision_msgs/                # [职责1] 纯 POD 定长消息接口（is_plain == true）
+    ├── mindvision_msgs/                # [职责1] 纯 POD 定长消息接口（has_fixed_size == true）
     │   └── msg/RawBayerImage.msg
     ├── mindvision_camera/              # [职责2] 相机驱动节点
     │   ├── include/mindvision_camera/

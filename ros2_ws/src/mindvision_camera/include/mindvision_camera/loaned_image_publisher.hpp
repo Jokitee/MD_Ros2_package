@@ -6,6 +6,7 @@
 
 #include "mindvision_msgs/msg/raw_bayer_image.hpp"
 #include "rclcpp/rclcpp.hpp"
+#include "rosidl_runtime_cpp/traits.hpp"
 
 namespace mindvision_camera
 {
@@ -22,8 +23,9 @@ public:
   using RawImageMsg = mindvision_msgs::msg::RawBayerImage;
 
   static_assert(
-    rosidl_generator_traits::is_plain<RawImageMsg>::value,
-    "RawBayerImage must remain a strict POD (is_plain == true) type for Iceoryx zero-copy.");
+    rosidl_generator_traits::has_fixed_size<RawImageMsg>::value &&
+    rosidl_generator_traits::has_bounded_size<RawImageMsg>::value,
+    "RawBayerImage must remain a fixed-size POD type for Iceoryx zero-copy.");
 
   LoanedImagePublisher(rclcpp::Node & node, const std::string & topic_name);
 

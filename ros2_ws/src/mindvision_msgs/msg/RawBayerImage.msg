@@ -1,6 +1,6 @@
-# Strict POD (is_plain == true) message for CycloneDDS + Iceoryx zero-copy Loaned Messages.
+# Strict fixed-size POD (has_fixed_size == true) message for CycloneDDS + Iceoryx zero-copy Loaned Messages.
 # IMPORTANT: Do NOT add string, std_msgs/Header, or unbounded/bounded sequences (uint8[], uint8[<=N]),
-# otherwise rosidl_generator_traits::is_plain<T>::value becomes false and loaning falls back to copy.
+# otherwise rosidl_generator_traits::has_fixed_size<T>::value becomes false and loaning falls back to copy.
 
 uint8 PIXEL_FORMAT_UNKNOWN = 0
 uint8 PIXEL_FORMAT_MONO8   = 1

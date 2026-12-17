@@ -1,5 +1,6 @@
 #include "mindvision_consumer_example/consumer_node.hpp"
 
+#include <functional>
 #include <opencv2/core.hpp>
 
 #include "mindvision_consumer_example/bayer_zero_copy_decoder.hpp"
