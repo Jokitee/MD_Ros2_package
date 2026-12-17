@@ -40,42 +40,47 @@ MindVision_Ros/
 sudo apt update
 sudo apt install -y \
   ros-humble-rmw-cyclonedds-cpp \
+  ros-humble-iceoryx-posh \
   libopencv-dev \
   python3-colcon-common-extensions
 ```
 
-同时安装 MindVision Linux SDK（确保 `CameraApi.h` 与 `libMVSDK.so` 在系统目录，或设置 `export MVSDK_ROOT=/path/to/mvsdk`）。
+同时安装 MindVision Linux SDK（确保 `CameraApi.h` 与 `libMVSDK.so` 在系统目录，或设置 `export MVSDK_ROOT=/path/to/mvsdk`，并确认已配置 USB 相机 `udev` 权限规则）。
 
-> 若使用 Docker 容器运行，请务必在 `docker run` 时添加 `--shm-size=512m`（默认 64MB 不足以容纳 `roudi_config.toml` 中预留的 160MB 图像共享内存池）。
+> 若使用 Docker 容器运行，请务必在 `docker run` 时添加 `--shm-size=512m`（默认 64MB 不足以容纳 `roudi_config.toml` 共享内存池）；普通虚拟机可通过 `df -h /dev/shm` 确认可用空间。
 
 ### 2. 编译工作空间
 
 ```bash
-cd ros2_ws
+cd /home/xh/RM/MD_Ros2_package/ros2_ws   # 替换为你的仓库路径
+source /opt/ros/humble/setup.bash
 colcon build --symlink-install
 # 如 MindVision SDK 不在默认系统路径，显式传入：
 # colcon build --symlink-install --cmake-args -DMVSDK_ROOT=/opt/MindVision
 ```
 
-### 3. 启动顺序（需开启 3 个终端）
+### 3. 启动顺序（在仓库根目录下依次开启 3 个终端）
+
+> 若当前环境之前用默认 FastDDS 启动过 `ros2` 命令，切换 RMW 前请先执行一次 `ros2 daemon stop` 清理旧守护进程。
 
 **终端 1：启动 Eclipse Iceoryx RouDi 守护进程**
 ```bash
+cd /home/xh/RM/MD_Ros2_package
 source /opt/ros/humble/setup.bash
-iox-roudi -c /path/to/MindVision_Ros/config/roudi_config.toml
+iox-roudi -c config/roudi_config.toml
 ```
 
 **终端 2：启动 MindVision 零拷贝相机节点**
 ```bash
-source /opt/ros/humble/setup.bash
-source /path/to/MindVision_Ros/config/run_env.sh
+cd /home/xh/RM/MD_Ros2_package
+source config/run_env.sh
 ros2 launch mindvision_camera mindvision_camera.launch.py
 ```
 
 **终端 3：启动零拷贝订阅消费示例（可同时启动多个验证 1 对 N）**
 ```bash
-source /opt/ros/humble/setup.bash
-source /path/to/MindVision_Ros/config/run_env.sh
+cd /home/xh/RM/MD_Ros2_package
+source config/run_env.sh
 ros2 run mindvision_consumer_example raw_bayer_consumer_node --ros-args -p debayer_center_roi:=true
 ```
 

@@ -49,11 +49,18 @@ if(NOT MVSDK_INCLUDE_DIR OR NOT MVSDK_LIBRARY)
   )
 endif()
 
+get_filename_component(MVSDK_LIBRARY_DIR "${MVSDK_LIBRARY}" DIRECTORY)
+
 add_executable(mindvision_camera_node
   src/main.cpp
   src/mindvision_device.cpp
   src/loaned_image_publisher.cpp
   src/mindvision_node.cpp
+)
+
+set_target_properties(mindvision_camera_node PROPERTIES
+  BUILD_RPATH "${MVSDK_LIBRARY_DIR}"
+  INSTALL_RPATH "${MVSDK_LIBRARY_DIR}"
 )
 
 target_include_directories(mindvision_camera_node PUBLIC

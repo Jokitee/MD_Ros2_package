@@ -22,8 +22,8 @@ count = 512
 # Dedicated pool for mindvision_msgs/msg/RawBayerImage
 # Default max payload is 1920x1200 (2,304,000 bytes) + header (~64 bytes).
 # 2,621,440 bytes (2.5 MiB) safely covers RawBayerImage + Iceoryx chunk header.
-# Total reserved for image pool: 2.5 MiB * 64 = 160 MiB.
+# Total reserved for image pool: 2.5 MiB * 32 = 80 MiB.
 [[segment.mempool]]
 size = 2621440
-count = 64
+count = 32
 
